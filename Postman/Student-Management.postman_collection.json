@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "description": "API testing collection for Student Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "student_id",
+      "value": "2"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "Add Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul Kumar\",\n  \"email\": \"rahul@example.com\",\n  \"phone_number\": \"9876543213\",\n  \"course\": \"Python\"\n}"
+        },
+        "url": "{{base_url}}/api/students"
+      }
+    },
+    {
+      "name": "View All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/students"
+      }
+    },
+    {
+      "name": "View Student By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/students/{{student_id}}"
+      }
+    },
+    {
+      "name": "Search Students",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/students/search?q=Goutham"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul Kumar\",\n  \"email\": \"rahul@example.com\",\n  \"phone_number\": \"9876543213\",\n  \"course\": \"Data Science\"\n}"
+        },
+        "url": "{{base_url}}/api/students/{{student_id}}"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/students/{{student_id}}"
+      }
+    }
+  ]
+}
