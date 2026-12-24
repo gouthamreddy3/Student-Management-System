@@ -1,0 +1,24 @@
+﻿Student Management System
+Negative Testing Report
+Date: 2026-12-24
+
+TC-001: Valid search input
+Expected: HTTP 200
+Actual: HTTP 200
+Result: PASS
+
+TC-002: Whitespace-only search input
+Expected: HTTP 422
+Actual: HTTP 200
+Result: FAIL
+Defect Reference: BUG-001
+
+TC-003: Empty search input
+Expected: HTTP 422
+Actual: HTTP 422
+Result: PASS
+
+Total Tests: 3
+Passed: 2
+Failed: 1
+Pass Percentage: 66.67%

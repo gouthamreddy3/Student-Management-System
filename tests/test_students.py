@@ -98,3 +98,15 @@ def test_missing_student(client):
     response = client.get("/api/students/9999")
 
     assert response.status_code == 404
+
+
+def test_whitespace_search_bug_001(client):
+    client.post("/api/students", json=sample_student())
+
+    response = client.get(
+        "/api/students/search",
+        params={"q": "   "}
+    )
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == "Search query cannot be blank"

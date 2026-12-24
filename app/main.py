@@ -71,7 +71,15 @@ def view_all_students():
 
 @app.get("/api/students/search", response_model=list[StudentResponse])
 def search_students(q: str = Query(min_length=1)):
-    return crud.search_students(q.strip())
+    q = q.strip()
+
+    if not q:
+        raise HTTPException(
+            status_code=422,
+            detail="Search query cannot be blank"
+        )
+
+    return crud.search_students(q)
 
 
 @app.get("/api/students/{student_id}", response_model=StudentResponse)
@@ -115,3 +123,9 @@ def remove_student(student_id: int):
 
 
 
+
+
+
+@app.get("/bugs", include_in_schema=False)
+def bug_dashboard():
+    return FileResponse(FRONTEND_DIR / "bugs.html")
